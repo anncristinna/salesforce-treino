@@ -1,0 +1,5 @@
+SELECT AccountId
+FROM Opportunity
+WHERE (StageName = 'Closed Won' AND CloseDate = THIS_QUARTER AND AccountId NOT IN (SELECT AccountId FROM Case WHERE Status != 'Closed'))
+GROUP BY AccountId
+HAVING COUNT(AccountId) >= 2
